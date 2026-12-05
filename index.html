@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b12">
+  <meta name="theme-color" content="#1D1F22">
   <script>
     (() => {
       let saved;
       try { saved = localStorage.getItem('portfolio-theme'); } catch {}
       const theme = saved === 'light' || saved === 'dark' ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#080b12' : '#f7f9fd';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1D1F22' : '#F5EFED';
     })();
   </script>
   <meta name="description" content="Mohamed Laaribi — AI and machine learning engineer, data engineering enthusiast, and full-stack developer based in Morocco.">
@@ -23,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="output.css?v=20261012-hotel-art">
-  <script src="main.js?v=campus-recording" defer></script>
+  <link rel="stylesheet" href="glass.css?v=1">
+  <script src="main.js?v=glass" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +46,11 @@
         <div class="hero-socials social-links"><a href="https://www.linkedin.com/in/mohamedlaaribi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/MO7KUN" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
         <div class="hero-meta"><span>BASED IN LAAYOUNE, MOROCCO</span><span class="meta-separator"></span><span>INTELLIGENT SYSTEMS ENGINEERING · 2027</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="hero-core"><span class="core-initials">ML</span><span class="core-caption">AI · DATA · WEB</span></div><span class="orbit-node node-one"></span><span class="orbit-node node-two"></span><span class="orbit-node node-three"></span><span class="orbit-node node-four"></span><span class="hero-coordinate">27°09' N<br>13°12' W</span><span class="hero-code">01001 / 11010</span></div>
+      <div class="hero-art glass-sculpture" aria-hidden="true">
+        <span class="glass-sheet sheet-back"></span>
+        <span class="glass-sheet sheet-middle"></span>
+        <span class="glass-sheet sheet-front">ML</span>
+      </div>
     </section>
     <section class="signal-strip" aria-label="Focus areas"><div class="wrap signal-inner"><span>Machine Learning</span><i></i><span>Natural Language Processing</span><i></i><span>Data Engineering</span><i></i><span>Full-Stack Development</span></div></section>
     <section class="section wrap" id="about">

@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       themeToggle.querySelector('.theme-label').textContent = copy[theme];
     }
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = dark ? '#080b12' : '#f7f9fd';
+    if (themeColor) themeColor.content = dark ? '#1D1F22' : '#F5EFED';
   };
   applyTheme(document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light'));
   themeToggle?.addEventListener('click', () => {

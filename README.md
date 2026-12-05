@@ -18,3 +18,7 @@ GitHub Pages serves the root of `main`. The `CNAME` file configures `mohamedlaar
 - `mohamed-laaribi-portfolio-source.zip` contains the original source package.
 
 The contact form opens a prefilled email draft in the visitor’s email app.
+
+## Personal brand
+
+Use the bold italic ML monogram as Mohamed Laaribi’s personal mark on future portfolio and branded materials. The master artwork is `assets/brand/ML-Monogram.svg`. Preserve its proportions and spacing. Use porcelain on dark surfaces and charcoal on light surfaces.

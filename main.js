@@ -133,6 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
   Object.assign(translations.en, {"greet":"Hello: I’m Mohamed 👋","hello":"Say hello 👋","together":"Let’s work together","stat":"Status","works":"Works","notes":"Project notes & process","resources":"Resources","guides":"Free technical resources","tools":"Tools I use","stack":"My daily stack","selected":"Selected projects and repositories","all":"All","journalTitle":"Testing football valuations"});
   Object.assign(translations.fr, {"greet":"Bonjour, moi c’est Mohamed 👋","hello":"Un petit bonjour 👋","together":"Travaillons ensemble","stat":"Statut","works":"Projets","notes":"Notes et méthodes","resources":"Ressources","guides":"Ressources techniques gratuites","tools":"Mes outils","stack":"Mes outils au quotidien","selected":"Projets et dépôts sélectionnés","all":"Tous","journalTitle":"Évaluer les estimations des joueurs"});
   Object.assign(translations.ar, {"greet":"مرحباً، أنا محمد 👋","hello":"قل مرحباً 👋","together":"لنعمل معاً","stat":"الحالة","works":"المشاريع","notes":"ملاحظات ومنهجية المشاريع","resources":"موارد","guides":"موارد تقنية مجانية","tools":"أدواتي","stack":"أدواتي اليومية","selected":"مشاريع ومستودعات مختارة","all":"الكل","journalTitle":"اختبار تقديرات قيمة اللاعبين"});
+  Object.assign(translations.en,{"myWork":"My Work","goBack":"← Return","workIntro":"Explore my machine learning, language processing, and web projects. Select a card for details and links.","journalLabel":"Journal","journalIntro":"Browse project notes, from the problem each project tackles to its implementation.","summary0":"Find routes through a fictional campus with 24 locations and 32 passages using semantic web data.","summary1":"Estimates footballers’ market values and compares model predictions with each player’s last valuation.","summary2":"A football match centre for live scores, fixtures, standings, and knockout brackets.","summary3":"Forecasts home wins, draws, and away wins across five European football leagues using Python.","summary4":"Predicts nightly room prices and lets visitors explore hotel segments in an interactive tourism dashboard.","summary5":"My GitHub profile README introduces my AI and NLP work and links to selected projects.","summary6":"The source for this portfolio, including its pixel artwork, three languages, and light and dark themes.","summary7":"Corrects French spelling with a sequence-to-sequence LSTM trained on the Lexique383 lexicon.","summary8":"An online shop with a product catalogue, shopping cart, checkout, and administration area.","summary9":"A French-language university assistant built with Rasa and served by three Docker services."});
+  Object.assign(translations.fr,{"myWork":"Mon travail","goBack":"← Retour","workIntro":"Découvrez mes projets en apprentissage automatique, en TAL et en développement web. Sélectionnez une carte pour consulter le projet.","journalLabel":"Journal","journalIntro":"Parcourez les notes sur chaque projet, de sa problématique à sa mise en œuvre.","summary0":"Calcule des itinéraires sur un campus fictif de 24 lieux et 32 passages grâce aux données du Web sémantique.","summary1":"Estime la valeur marchande des footballeurs et compare les prédictions à leur dernière valorisation.","summary2":"Un centre de matchs de football avec scores en direct, calendrier, classements et tableaux des phases finales.","summary3":"Prédit en Python les victoires à domicile, les nuls et les victoires à l’extérieur dans cinq championnats européens.","summary4":"Prédit le prix des nuitées et permet d’explorer les segments hôteliers dans un tableau de bord interactif.","summary5":"Le README de mon profil GitHub présente mes travaux en IA et en TAL et donne accès à mes projets.","summary6":"Le code de ce portfolio, avec ses illustrations en pixel art, ses trois langues et ses thèmes clair et sombre.","summary7":"Corrige l’orthographe française avec un modèle LSTM de séquence à séquence entraîné sur Lexique383.","summary8":"Boutique en ligne avec catalogue, panier, passage de commande et espace d’administration.","summary9":"Assistant universitaire francophone construit avec Rasa et déployé avec trois services Docker."});
+  Object.assign(translations.ar,{"myWork":"أعمالي","goBack":"عودة","workIntro":"اكتشف مشاريعي في التعلم الآلي ومعالجة اللغة وتطوير الويب. اختر بطاقة للاطلاع على التفاصيل والروابط.","journalLabel":"المذكرات","journalIntro":"تصفح ملاحظات المشاريع من تحديد المشكلة إلى تنفيذ الحل.","summary0":"يحسب المسارات في حرم جامعي افتراضي يضم 24 موقعًا و32 ممرًا باستخدام بيانات الويب الدلالي.","summary1":"يقدّر القيمة السوقية للاعبين ويقارن التوقعات بآخر تقييم لكل لاعب.","summary2":"مركز لمتابعة نتائج كرة القدم مباشرةً والمواعيد والترتيب وأدوار خروج المغلوب.","summary3":"يتوقع باستخدام بايثون الفوز داخل الملعب أو خارجه والتعادل في خمس دوريات أوروبية.","summary4":"يتوقع أسعار الليالي الفندقية ويتيح استكشاف فئات الفنادق في لوحة تفاعلية.","summary5":"ملف تعريفي على غيت هاب يعرض أعمالي في الذكاء الاصطناعي ومعالجة اللغة ويربط بمشاريعي.","summary6":"شفرة هذا الموقع، بما فيها رسوم البكسل واللغات الثلاث والوضعان الفاتح والداكن.","summary7":"يصحح الأخطاء الإملائية بالفرنسية بنموذج LSTM مدرّب على معجم Lexique383.","summary8":"متجر إلكتروني يضم كتالوج منتجات وسلة مشتريات وإتمام الطلب ولوحة إدارة.","summary9":"مساعد جامعي باللغة الفرنسية مبني باستخدام Rasa ويعمل عبر ثلاث خدمات Docker."});
   const setLanguage = language => {
     const copy = translations[language] || translations.en;
     document.documentElement.lang = language;
@@ -290,18 +293,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let repositories = Object.keys(descriptions).map(name => ({ name }));
     refreshRepositories = () => {
-      const language = document.documentElement.lang;
-      const index = { en: 0, fr: 1, ar: 2 }[language] || 0;
-      const heading = document.querySelector('.github-projects-header h3');
-      heading.textContent = ['Public repositories', 'Dépôts publics', 'المستودعات العامة'][index];
+      const knownNames = Object.keys(descriptions);
+      const titles = ["CampusBot","Player Value Prediction","Footy","Games Predictor","Hotel Price Predictions","GitHub Profile","Portfolio","Smart Spell Checker","Soubai Shop","UniversiBot"];
       githubProjects.innerHTML = repositories.map(repo => {
-        const summary = descriptions[repo.name]?.[index] || repo.description ||
-          ['Public GitHub repository', 'Dépôt public sur GitHub', 'مستودع عام على غيت هاب'][index];
-        return `<article class="github-project-card">
-          <h4><a href="https://github.com/MO7KUN/${encodeURIComponent(repo.name)}" target="_blank" rel="noopener noreferrer"><bdi>${escapeHtml(repo.name)}</bdi></a></h4>
-          <p>${escapeHtml(summary)}</p>
-        </article>`;
+        const id = knownNames.indexOf(repo.name);
+        const href = id < 0 ? 'https://github.com/MO7KUN/'+encodeURIComponent(repo.name) : '#note-'+id+'-work';
+        return '<a class="gallery-card" href="'+href+'"><img alt="" width="310" height="310" src="assets/studio/'+(id < 0 ? 6 : id)+'.webp"><h3>'+escapeHtml(titles[id] || repo.name)+'</h3></a>';
       }).join('');
+      document.dispatchEvent(new Event('galleryupdate'));
     };
     refreshRepositories();
     const startLoading = async () => {
@@ -327,13 +326,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   const views = Array.from(document.querySelectorAll('main > section'));
+  const trail = [];
   function route() {
     const key = location.hash.slice(1);
-    const target = ({experience:'about','github-projects':'work','main':'home'})[key] || key;
+    const note = /^note-([0-9]+)-(work|journal)$/.exec(key);
+    const target = note ? 'note-'+note[1] : ({experience:'about','github-projects':'work','main':'home'})[key] || key;
     const current = views.find(view => view.id === target) || views[0];
     views.forEach(view => {view.hidden = view !== current;});
     document.body.classList.toggle('landing',current.id === 'home');
-    if(key === 'github-projects') document.querySelector('#github-projects').scrollIntoView();
+    const currentKey = key || 'home';
+    const previousIndex = trail.lastIndexOf(currentKey);
+    if (previousIndex >= 0) trail.splice(previousIndex + 1);
+    else trail.push(currentKey);
+    const parent = trail.at(-2) || (note ? note[2] : 'home');
+    document.querySelector('#return-link').href = '#' + parent;
+    if(key === 'github-projects') window.scrollTo(0,0);
     else window.scrollTo({top:0,behavior:'instant'});
     current.setAttribute('tabindex','-1');
     if(key) current.focus({preventScroll:true});
@@ -346,9 +353,54 @@ document.addEventListener('DOMContentLoaded', () => {
     clock.textContent = fmt({weekday:'long'})+'\n'+fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   }
   tick(); setInterval(tick,10000);
-  const groups = ['ML','NLP','ML','Web'];
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    document.querySelectorAll('.project-card').forEach((card,i)=>{card.hidden=button.dataset.filter!=='All' && groups[i]!==button.dataset.filter;});
-  }));
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const portrait = matchMedia('(orientation: portrait) and (max-width: 1100px)');
+  const pages = new Map();
+  let frame;
+  const shell = document.createElement('div');
+  shell.className = 'screen-shell';
+  const header = document.querySelector('.pagebar'), main = document.querySelector('main'), footer = document.querySelector('.site-footer');
+  header.before(shell);
+  shell.append(header,main,footer);
+  for (const gallery of document.querySelectorAll('.even-grid')) {
+    const pager = document.createElement('nav');
+    pager.className = 'gallery-pager';
+    const previous = document.createElement('button'), next = document.createElement('button'), number = document.createElement('output');
+    previous.textContent = '‹'; next.textContent = '›';
+    pager.append(previous,number,next); gallery.after(pager);
+    pages.set(gallery,{page:0,pager,number,previous,next});
+    previous.onclick = () => {pages.get(gallery).page--; layout();};
+    next.onclick = () => {pages.get(gallery).page++; layout();};
+  }
+  function layout() {
+    shell.style.zoom = '1';
+    shell.style.width = document.documentElement.clientWidth+'px';
+    for (const [grid,p] of pages) {
+      const cards = [...grid.children];
+      const perPage = portrait.matches ? Math.max(1,cards.length) : innerWidth < 940 || innerHeight < 550 ? 3 : 6;
+      const count = Math.max(1,Math.ceil(cards.length/perPage));
+      p.page = Math.max(0,Math.min(p.page,count-1));
+      cards.forEach((card,i)=>{card.hidden = Math.floor(i/perPage)!==p.page;});
+      p.previous.disabled = p.page === 0; p.next.disabled = p.page === count-1;
+      const lang = document.documentElement.lang;
+      p.previous.setAttribute('aria-label',({ar:'السابق',fr:'Précédent'})[lang] || 'Previous page');
+      p.next.setAttribute('aria-label',({ar:'التالي',fr:'Suivant'})[lang] || 'Next page');
+      p.number.value = (p.page+1)+' / '+count;
+      p.pager.hidden = count === 1;
+    }
+    if (!portrait.matches) {
+      const naturalHeight = shell.offsetHeight;
+      shell.style.zoom = String(Math.min(1,(document.documentElement.clientHeight-8)/Math.max(1,naturalHeight)));
+    }
+  }
+  function schedule(){ cancelAnimationFrame(frame); frame=requestAnimationFrame(layout); }
+  window.addEventListener('resize',schedule);
+  window.addEventListener('hashchange',schedule);
+  document.addEventListener('galleryupdate',schedule);
+  document.addEventListener('load',schedule,true);
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.fonts?.ready.then(schedule);
+  schedule();
 });

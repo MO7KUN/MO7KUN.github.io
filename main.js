@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
       themeToggle.setAttribute('aria-label', copy.label);
       themeToggle.title = dark ? copy.toLight : copy.toDark;
       themeToggle.querySelector('.theme-icon').textContent = dark ? '☾' : '☀';
-      themeToggle.querySelector('.theme-label').textContent = copy[theme];
+      themeToggle.querySelector('.theme-label').textContent = dark ? copy.toLight : copy.toDark;
     }
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = dark ? '#1D1F22' : '#F5EFED';
@@ -130,6 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
   "botResult": "طوّرت مساعدًا جامعيًا بالفرنسية باستخدام Rasa. عندما يسأل الطالب عن أوقات العمل، يستوضح المساعد أيّ مصلحة يقصد. يعمل التطبيق عبر ثلاث خدمات Docker مع اختبارات آلية في GitHub Actions."
 });
   const languageButtons = document.querySelectorAll('.language-button');
+  Object.assign(translations.en, {"greet":"Hello: I’m Mohamed 👋","hello":"Say hello 👋","together":"Let’s work together","stat":"Status","works":"Works","notes":"Project notes & process","resources":"Resources","guides":"Free technical resources","tools":"Tools I use","stack":"My daily stack","selected":"Selected projects and repositories","all":"All","journalTitle":"Testing football valuations"});
+  Object.assign(translations.fr, {"greet":"Bonjour, moi c’est Mohamed 👋","hello":"Un petit bonjour 👋","together":"Travaillons ensemble","stat":"Statut","works":"Projets","notes":"Notes et méthodes","resources":"Ressources","guides":"Ressources techniques gratuites","tools":"Mes outils","stack":"Mes outils au quotidien","selected":"Projets et dépôts sélectionnés","all":"Tous","journalTitle":"Évaluer les estimations des joueurs"});
+  Object.assign(translations.ar, {"greet":"مرحباً، أنا محمد 👋","hello":"قل مرحباً 👋","together":"لنعمل معاً","stat":"الحالة","works":"المشاريع","notes":"ملاحظات ومنهجية المشاريع","resources":"موارد","guides":"موارد تقنية مجانية","tools":"أدواتي","stack":"أدواتي اليومية","selected":"مشاريع ومستودعات مختارة","all":"الكل","journalTitle":"اختبار تقديرات قيمة اللاعبين"});
   const setLanguage = language => {
     const copy = translations[language] || translations.en;
     document.documentElement.lang = language;
@@ -320,4 +323,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const year = document.querySelector('#year');
   if (year) year.textContent = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar' : 'en', { useGrouping: false }).format(new Date().getFullYear());
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const views = Array.from(document.querySelectorAll('main > section'));
+  function route() {
+    const key = location.hash.slice(1);
+    const target = ({experience:'about','github-projects':'work','main':'home'})[key] || key;
+    const current = views.find(view => view.id === target) || views[0];
+    views.forEach(view => {view.hidden = view !== current;});
+    document.body.classList.toggle('landing',current.id === 'home');
+    if(key === 'github-projects') document.querySelector('#github-projects').scrollIntoView();
+    else window.scrollTo({top:0,behavior:'instant'});
+    current.setAttribute('tabindex','-1');
+    if(key) current.focus({preventScroll:true});
+  }
+  window.addEventListener('hashchange',route); route();
+  const clock = document.querySelector('#clock');
+  function tick() {
+    const now = new Date();
+    const fmt = opts => new Intl.DateTimeFormat(document.documentElement.lang,{timeZone:'Africa/Casablanca',...opts}).format(now);
+    clock.textContent = fmt({weekday:'long'})+'\n'+fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  }
+  tick(); setInterval(tick,10000);
+  const groups = ['ML','NLP','ML','Web'];
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    document.querySelectorAll('.project-card').forEach((card,i)=>{card.hidden=button.dataset.filter!=='All' && groups[i]!==button.dataset.filter;});
+  }));
 });

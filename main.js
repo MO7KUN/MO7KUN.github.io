@@ -210,16 +210,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const githubProjects = document.querySelector('#github-projects');
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
   if (githubProjects) {
+    const excludedRepositories = new Set(['cold-family-feud', 'minter-dapp']);
     const descriptions = {
   "CampusBot": [
     "Find routes through a fictional campus with 24 locations and 32 passages using semantic web data.",
     "Calcule des itinéraires sur un campus fictif de 24 lieux et 32 passages grâce aux données du Web sémantique.",
     "يحسب المسارات في حرم جامعي افتراضي يضم 24 موقعًا و32 ممرًا باستخدام بيانات الويب الدلالي."
-  ],
-  "Cold-Family-Feud": [
-    "A Family Feud–style game with team rounds and controls for revealing answers and marking mistakes.",
-    "Jeu de type Une famille en or avec manches par équipes et commandes pour révéler les réponses et signaler les erreurs.",
-    "لعبة مسابقات بين فريقين تتضمن جولات وأدوات لكشف الإجابات وتسجيل الأخطاء."
   ],
   "Football-Player-Market-Value-Prediction": [
     "Estimates footballers’ market values and compares model predictions with each player’s last valuation.",
@@ -240,11 +236,6 @@ document.addEventListener('DOMContentLoaded', () => {
     "Predicts nightly room prices and lets visitors explore hotel segments in an interactive tourism dashboard.",
     "Prédit le prix des nuitées et permet d’explorer les segments hôteliers dans un tableau de bord interactif.",
     "يتوقع أسعار الليالي الفندقية ويتيح استكشاف فئات الفنادق في لوحة تفاعلية."
-  ],
-  "minter-dapp": [
-    "An archived minting dApp with setup instructions for its frontend and backend.",
-    "Application décentralisée de minting archivée, avec instructions d’installation du client et du serveur.",
-    "تطبيق لامركزي مؤرشف لسكّ الرموز يتضمن تعليمات إعداد الواجهة والخادم."
   ],
   "MO7KUN": [
     "My GitHub profile README introduces my AI and NLP work and links to selected projects.",
@@ -313,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const startLoading = async () => {
       try {
         const latest = await loadRepositories();
-        repositories = latest.filter(repo => repo.private === false)
+        repositories = latest.filter(repo => repo.private === false && !excludedRepositories.has(repo.name.toLowerCase()))
           .sort((a, b) => a.name.localeCompare(b.name, 'en'));
         refreshRepositories();
       } catch {

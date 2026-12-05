@@ -79,25 +79,31 @@ main>section:not(.board){min-height:0;padding:clamp(12px,2.5vh,28px) 16px}
 
 /* The portrait and journal anchor the landing grid. */
 .board {
-  grid-template-columns: 1.12fr .88fr .92fr 1.08fr;
+  --board-height: clamp(475px,82dvh,810px);
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,min(26%,calc((var(--board-height) - 32px) * .48))) minmax(0,1.15fr);
   grid-template-rows: repeat(6,minmax(0,1fr));
   grid-template-areas:
-    "intro portrait portrait status"
-    "intro portrait portrait theme"
-    "intro portrait portrait work"
-    "journal journal contact about"
-    "journal journal resources tools"
-    "journal journal resources tools";
+    "intro intro portrait status"
+    "intro intro portrait theme"
+    "intro intro portrait contact"
+    "journal journal portrait contact"
+    "journal journal work tools"
+    "journal journal resources about";
 }
 .board .intro {grid-area:intro;display:flex;justify-content:space-between;align-items:stretch;}
 .board .intro time {text-align:start;}
 .board .intro h1 {font-size:clamp(17px,2vw,28px);}
 .board .profile-tile {grid-area:portrait;padding:0;background:#c3c3c3;}
-.profile-tile img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:grayscale(1);}
+.profile-tile img {display:block;width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1);}
 .board .status {grid-area:status;}
 .board .theme-toggle {grid-area:theme;flex-direction:row;align-items:center;gap:8px;}
 .board a[href="#work"] {grid-area:work;}
-.board a[href="#contact"]:not(.status) {grid-area:contact;}
+.board a[href="#contact"]:not(.status) {grid-area:contact;display:flex;flex-direction:column;justify-content:center;padding-block:12px;padding-inline-end:46px;}
+.board a[href="#contact"]:not(.status) strong {margin:4px 0 0;padding:0;line-height:1.2;overflow-wrap:break-word;}
+.board .tile[href="#education"] .toolstrip{position:static;margin-top:5px;}
+.board .tile[href="#education"] .toolstrip img{width:clamp(20px,2.2vw,32px);}
+.board .tile[href="#resources"] strong,.board .tile[href="#education"] strong{font-size:clamp(13px,1.3vw,18px);margin-top:3px;padding-inline-end:24px;}
+@media (orientation:landscape) and (max-height:800px){.board .tile[href="#education"]{padding-block:6px}.board .tile[href="#education"] small{display:none}}
 .board a[href="#about"]:not(.profile-tile) {grid-area:about;}
 .board a[href="#journal"] {grid-area:journal;display:flex;flex-direction:column;}
 .board a[href="#resources"] {grid-area:resources;}
@@ -109,10 +115,12 @@ main>section:not(.board){min-height:0;padding:clamp(12px,2.5vh,28px) 16px}
 .board a:is([href="#contact"],[href="#work"]) strong {margin-top:4px;padding-inline-end:27px;font-size:clamp(14px,1.4vw,20px);}
 @media (orientation:portrait) and (max-width:1100px) {
   .board {height:auto;grid-template-columns:1fr 1fr;grid-auto-rows:auto;
-    grid-template-rows: minmax(240px,40vw) auto auto minmax(220px,32vw) minmax(125px,20vw);
+    grid-template-rows: minmax(240px,64vw) auto auto minmax(220px,32vw) minmax(125px,20vw);
     grid-template-areas:"intro portrait" "status theme" "work contact" "journal journal" "resources tools" "about about";}
   .board .intro {grid-column:auto;}
   .board .status,.board .theme-toggle,.board a[href="#work"],.board a[href="#contact"]:not(.status) {min-height:90px;}
   .board a[href="#about"]:not(.profile-tile) {min-height:58px;}
   .board .thumbs {height:clamp(110px,20vw,185px);}
 }
+
+.about-layout aside img.portrait {aspect-ratio:3/4;object-position:center top;}

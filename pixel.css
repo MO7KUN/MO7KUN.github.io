@@ -91,13 +91,14 @@ html[data-theme] .github-projects-header {border-color:var(--line);}
 }
 html[data-theme] :is(h1,h2,h3,h4) {
   font-family: Handjet, ui-monospace, monospace;
+  text-transform: uppercase;
   font-weight: 700;
   letter-spacing: .01em;
 }
 html[data-theme] .hero h1 { letter-spacing: -.015em; }
 html[lang="ar"] :is(h1,h2,h3,h4) { letter-spacing: normal; line-height: 1.35; }
 .project-card summary .project-subtitle { padding: 0 16px 14px; margin: 0 !important; }
-html[data-theme] .github-project-card h4 { margin: 0 0 .45em; font-size: 1.6rem; line-height: 1.1; text-transform: none; overflow-wrap: anywhere; }
+html[data-theme] .github-project-card h4 { margin: 0 0 .45em; font-size: 1.6rem; line-height: 1.1; overflow-wrap: anywhere; }
 .github-project-card h4 a:hover { text-decoration: underline; }
 html[data-theme] .github-project-card p { min-height: 0; font-size: .94rem; }
 html[data-theme] .github-project-card { min-height: 0; }

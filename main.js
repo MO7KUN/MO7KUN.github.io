@@ -210,8 +210,68 @@ document.addEventListener('DOMContentLoaded', () => {
   const githubProjects = document.querySelector('#github-projects');
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
   if (githubProjects) {
-    const selectedRepositories = ['Smart-Spell-Checker', 'Soubai-Shop'];
-    // Public repository metadata only: never put a GitHub token in frontend code.
+    const descriptions = {
+  "CampusBot": [
+    "Find routes through a fictional campus with 24 locations and 32 passages using semantic web data.",
+    "Calcule des itinéraires sur un campus fictif de 24 lieux et 32 passages grâce aux données du Web sémantique.",
+    "يحسب المسارات في حرم جامعي افتراضي يضم 24 موقعًا و32 ممرًا باستخدام بيانات الويب الدلالي."
+  ],
+  "Cold-Family-Feud": [
+    "A Family Feud–style game with team rounds and controls for revealing answers and marking mistakes.",
+    "Jeu de type Une famille en or avec manches par équipes et commandes pour révéler les réponses et signaler les erreurs.",
+    "لعبة مسابقات بين فريقين تتضمن جولات وأدوات لكشف الإجابات وتسجيل الأخطاء."
+  ],
+  "Football-Player-Market-Value-Prediction": [
+    "Estimates footballers’ market values and compares model predictions with each player’s last valuation.",
+    "Estime la valeur marchande des footballeurs et compare les prédictions à leur dernière valorisation.",
+    "يقدّر القيمة السوقية للاعبين ويقارن التوقعات بآخر تقييم لكل لاعب."
+  ],
+  "Footy": [
+    "A football match centre for live scores, fixtures, standings, and knockout brackets.",
+    "Un centre de matchs de football avec scores en direct, calendrier, classements et tableaux des phases finales.",
+    "مركز لمتابعة نتائج كرة القدم مباشرةً والمواعيد والترتيب وأدوار خروج المغلوب."
+  ],
+  "Games-predictor": [
+    "Forecasts home wins, draws, and away wins across five European football leagues using Python.",
+    "Prédit en Python les victoires à domicile, les nuls et les victoires à l’extérieur dans cinq championnats européens.",
+    "يتوقع باستخدام بايثون الفوز داخل الملعب أو خارجه والتعادل في خمس دوريات أوروبية."
+  ],
+  "Hotel-Price-Prediction-and-Tourism-Analytics": [
+    "Predicts nightly room prices and lets visitors explore hotel segments in an interactive tourism dashboard.",
+    "Prédit le prix des nuitées et permet d’explorer les segments hôteliers dans un tableau de bord interactif.",
+    "يتوقع أسعار الليالي الفندقية ويتيح استكشاف فئات الفنادق في لوحة تفاعلية."
+  ],
+  "minter-dapp": [
+    "An archived minting dApp with setup instructions for its frontend and backend.",
+    "Application décentralisée de minting archivée, avec instructions d’installation du client et du serveur.",
+    "تطبيق لامركزي مؤرشف لسكّ الرموز يتضمن تعليمات إعداد الواجهة والخادم."
+  ],
+  "MO7KUN": [
+    "My GitHub profile README introduces my AI and NLP work and links to selected projects.",
+    "Le README de mon profil GitHub présente mes travaux en IA et en TAL et donne accès à mes projets.",
+    "ملف تعريفي على غيت هاب يعرض أعمالي في الذكاء الاصطناعي ومعالجة اللغة ويربط بمشاريعي."
+  ],
+  "MO7KUN.github.io": [
+    "The source for this portfolio, including its pixel artwork, three languages, and light and dark themes.",
+    "Le code de ce portfolio, avec ses illustrations en pixel art, ses trois langues et ses thèmes clair et sombre.",
+    "شفرة هذا الموقع، بما فيها رسوم البكسل واللغات الثلاث والوضعان الفاتح والداكن."
+  ],
+  "Smart-Spell-Checker": [
+    "Corrects French spelling with a sequence-to-sequence LSTM trained on the Lexique383 lexicon.",
+    "Corrige l’orthographe française avec un modèle LSTM de séquence à séquence entraîné sur Lexique383.",
+    "يصحح الأخطاء الإملائية بالفرنسية بنموذج LSTM مدرّب على معجم Lexique383."
+  ],
+  "Soubai-Shop": [
+    "An online shop with a product catalogue, shopping cart, checkout, and administration area.",
+    "Boutique en ligne avec catalogue, panier, passage de commande et espace d’administration.",
+    "متجر إلكتروني يضم كتالوج منتجات وسلة مشتريات وإتمام الطلب ولوحة إدارة."
+  ],
+  "UniversiBot": [
+    "A French-language university assistant built with Rasa and served by three Docker services.",
+    "Assistant universitaire francophone construit avec Rasa et déployé avec trois services Docker.",
+    "مساعد جامعي باللغة الفرنسية مبني باستخدام Rasa ويعمل عبر ثلاث خدمات Docker."
+  ]
+};
     const loadRepositories = async () => {
       const repositories = [];
       for (let page = 1; ; page += 1) {
@@ -233,60 +293,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     };
-    const repositoryFrench = {
-      'Smart-Spell-Checker': ['Correction orthographique du français', 'Architecture Seq2Seq LSTM pour la correction de texte français.'],
-      'Soubai-Shop': ['Soubai-Shop', 'Boutique en ligne avec catalogue, panier, commande et espace d’administration.']
-    };
-    const repositoryArabic = {
-      'Smart-Spell-Checker': ['المدقق الإملائي الفرنسي', 'بنية تسلسل إلى تسلسل لتصحيح النصوص الفرنسية.'],
-      'Soubai-Shop': ['متجر السوباعي', 'متجر إلكتروني يضم كتالوجاً للمنتجات وسلة تسوق وإتمام الطلب ولوحة الإدارة.']
-    };
-    let repositoryData = null;
-    let repositoryError = false;
-    let cachedAt = 0;
-    const cacheKey = 'portfolio-selected-repositories-v3';
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
-      if (cached && Array.isArray(cached.repositories) && cached.repositories.every(repo => typeof repo.name === 'string' && !repo.private && !repo.disabled)) {
-        repositoryData = cached.repositories;
-        cachedAt = Number(cached.time) || 0;
-      }
-    } catch {}
+
+    let repositories = Object.keys(descriptions).map(name => ({ name }));
     refreshRepositories = () => {
       const language = document.documentElement.lang;
-      const arabic = language === 'ar';
-      const french = language === 'fr';
-      const copy = arabic ? { label: 'مستودع على غيت هاب', open: 'عرض المستودع على غيت هاب:', fallback: 'استكشف هذا المشروع على غيت هاب.', code: 'برمجيات', updated: 'آخر تحديث', empty: 'لا توجد مستودعات عامة إضافية حالياً.', loading: 'جارٍ تحميل أحدث المستودعات…', error: 'تعذّر تحميل المستودعات حالياً. يمكنك استكشاف أعمالي على غيت هاب.' } : french ? { label: 'DÉPÔT GITHUB', open: 'Ouvrir sur GitHub :', fallback: 'Découvrez ce projet sur GitHub.', code: 'Code', updated: 'Mis à jour', empty: 'Aucun autre dépôt public disponible.', loading: 'Chargement des dépôts…', error: 'Dépôts indisponibles. Découvrez mes projets sur GitHub.' } : { label: 'GITHUB REPOSITORY', open: 'Open on GitHub:', fallback: 'Explore this project on GitHub.', code: 'Code', updated: 'Updated', empty: 'No additional public repositories are available yet.', loading: 'Loading recent repositories…', error: 'Selected repositories are unavailable right now. Visit GitHub to explore my work.' };
-      if (!repositoryData) {
-        githubProjects.innerHTML = `<p class="github-loading">${repositoryError ? copy.error : copy.loading}</p>`;
-        return;
-      }
-      const dateFormat = new Intl.DateTimeFormat(arabic ? 'ar-MA' : french ? 'fr-FR' : 'en-GB', { dateStyle: 'medium' });
-      const numbers = new Intl.NumberFormat(arabic ? 'ar' : 'en');
-      const projects = selectedRepositories.map(name => repositoryData.find(repository => repository.name === name)).filter(Boolean);
-      githubProjects.innerHTML = projects.length ? projects.map(repository => {
-        const localized = (arabic ? repositoryArabic : french ? repositoryFrench : {})[repository.name];
-        const title = (arabic || french) && localized ? localized[0] : repository.name.replace(/[-_]/g, ' ');
-        const summary = arabic || french ? localized?.[1] || copy.fallback : repository.description || copy.fallback;
-        const languageName = arabic ? translateArabic(repository.language || copy.code) : repository.language || copy.code;
-        const date = new Date(repository.updated_at);
-        const updated = Number.isNaN(date.getTime()) ? '' : `<span>${copy.updated} ${dateFormat.format(date)}</span>`;
+      const index = { en: 0, fr: 1, ar: 2 }[language] || 0;
+      const heading = document.querySelector('.github-projects-header h3');
+      heading.textContent = ['Public repositories', 'Dépôts publics', 'المستودعات العامة'][index];
+      githubProjects.innerHTML = repositories.map(repo => {
+        const summary = descriptions[repo.name]?.[index] || repo.description ||
+          ['Public GitHub repository', 'Dépôt public sur GitHub', 'مستودع عام على غيت هاب'][index];
         return `<article class="github-project-card">
-          <div class="github-project-top"><span>${copy.label}</span><a href="https://github.com/MO7KUN/${encodeURIComponent(repository.name)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(copy.open + ' ' + title)}">↗</a></div>
-          <h4><bdi>${escapeHtml(title)}</bdi></h4>
+          <h4><a href="https://github.com/MO7KUN/${encodeURIComponent(repo.name)}" target="_blank" rel="noopener noreferrer"><bdi>${escapeHtml(repo.name)}</bdi></a></h4>
           <p>${escapeHtml(summary)}</p>
-          <div class="github-project-meta"><span><bdi>${escapeHtml(languageName)}</bdi></span><span>★ ${numbers.format(Number(repository.stargazers_count) || 0)}</span>${updated}</div>
         </article>`;
-      }).join('') : `<p class="github-loading">${copy.empty}</p>`;
+      }).join('');
     };
     refreshRepositories();
-    const startLoading = () => {
-      if (repositoryData && Date.now() - cachedAt < 600000) return;
-      loadRepositories().then(repositories => {
-        repositoryData = repositories.filter(repository => !repository.private && !repository.disabled && !repository.fork && !repository.archived && selectedRepositories.includes(repository.name)).map(({ name, description, language, stargazers_count, updated_at }) => ({ name, description, language, stargazers_count, updated_at }));
-        try { sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), repositories: repositoryData })); } catch {}
+    const startLoading = async () => {
+      try {
+        const latest = await loadRepositories();
+        repositories = latest.filter(repo => repo.private === false)
+          .sort((a, b) => a.name.localeCompare(b.name, 'en'));
         refreshRepositories();
-      }).catch(() => { repositoryError = true; refreshRepositories(); });
+      } catch {
+        // Keep the bundled public catalogue available when GitHub is offline or rate-limited.
+      }
     };
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {

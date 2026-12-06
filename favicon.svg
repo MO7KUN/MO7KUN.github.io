@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#0e1420"/><path d="M14 45V19h6l12 15 12-15h6v26h-7V30L32 43 21 30v15z" fill="#68a2ff"/><circle cx="52" cy="47" r="4" fill="#67d7ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 18 260 260" role="img" aria-label="Mohamed Laaribi monogram">
+  <title>Mohamed Laaribi</title>
+  <rect x="16" y="18" width="260" height="260" rx="52" fill="#1D1F22"/>
+  <g fill="#F5EFED">
+    <path d="M 30.2,220 60.4,77.2 H 99.8 L 106.2,184 H 107 L 160.6,77.2 H 202 L 171.8,220 h -27.4 l 14.2,-67.6 q 1.4,-6.8 3.2,-14.4 2,-7.8 3.8,-15.2 2,-7.6 3.6,-13.4 h -0.8 L 112.8,220 H 85.4 l -6,-110.6 h -0.8 q -0.4,4.2 -1.6,11.6 -1.2,7.2 -2.8,15.8 -1.4,8.6 -3.2,16.8 L 57,220 Z"/>
+    <path d="m 178.19983,220 30.2,-142.8 h 29.8 l -25,117.8 h 50 l -5.2,25 z"/>
+  </g>
+</svg>

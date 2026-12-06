@@ -127,3 +127,10 @@ main>section:not(.board){min-height:0;padding:clamp(12px,2.5vh,28px) 16px}
 
 .brand-home {display:inline-flex;align-items:center;min-height:40px;}
 .brand-home span {display:block;width:42px;aspect-ratio:244/154;background:currentColor;font-size:0;mask:url("assets/brand/ML-Monogram.svg") center/contain no-repeat;}
+
+@media (orientation:portrait) and (max-width:510px) {
+  .about-layout {display:block;}
+  .about-layout aside {margin-block-end:24px;}
+  #about {padding-block-end:24px;}
+  .site-footer .footer-inner {padding-block:12px max(12px,env(safe-area-inset-bottom));}
+}

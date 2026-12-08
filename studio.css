@@ -81,7 +81,7 @@ main>section:not(.board){min-height:0;padding:clamp(12px,2.5vh,28px) 16px}
 .board {
   --board-height: clamp(475px,82dvh,810px);
   grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,min(26%,calc((var(--board-height) - 32px) * .48))) minmax(0,1.15fr);
-  grid-template-rows: repeat(6,minmax(0,1fr));
+  grid-template-rows: minmax(108px,1fr) repeat(5,minmax(0,1fr));
   grid-template-areas:
     "intro intro portrait status"
     "intro intro portrait theme"

@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   Object.assign(translations.en, {
   "availability": "AI/ML INTERNSHIP · FEBRUARY 2027",
+  "freelanceAvailability": "Available for freelance work: APIs, automation, and internal tools.",
   "heroLead": "I’m Mohamed Laaribi, an MSc student in Intelligent Systems Engineering at Ibn Tofail University. I evaluate machine learning models and build French-language NLP applications.",
   "mlTitle": "Applied machine learning and NLP",
   "cvDownload": "Download CV",
@@ -107,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
   Object.assign(translations.fr, {
   "availability": "STAGE IA / ML · FÉVRIER 2027",
+  "freelanceAvailability": "Disponible pour des missions freelance : API, automatisation et outils internes.",
   "heroLead": "Je suis Mohamed Laaribi, étudiant en master d’ingénierie des systèmes intelligents à l’Université Ibn Tofail. J’évalue des modèles prédictifs et développe des applications de traitement du français.",
   "mlTitle": "Apprentissage automatique et TAL",
   "cvDownload": "Télécharger le CV",
@@ -119,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
   Object.assign(translations.ar, {
   "availability": "تدريب في الذكاء الاصطناعي · فبراير 2027",
+  "freelanceAvailability": "متاح لمشاريع العمل الحر: واجهات برمجة التطبيقات، والأتمتة، والأدوات الداخلية.",
   "heroLead": "أنا محمد لعريبي، طالب ماستر هندسة الأنظمة الذكية بجامعة ابن طفيل. أقيّم نماذج التعلّم الآلي وأطوّر تطبيقات لمعالجة اللغة الفرنسية.",
   "mlTitle": "التعلّم الآلي التطبيقي ومعالجة اللغة الطبيعية",
   "cvDownload": "تنزيل السيرة الذاتية",

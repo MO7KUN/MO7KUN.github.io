@@ -8,15 +8,31 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Repository visibility — Mohamed Laaribi</title>
   <link rel="icon" href="/favicon.svg?v=ml">
-  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="dashboard.css?v=private-1">
   <script src="/catalog.js" defer></script>
   <script src="dashboard.js" defer></script>
+  <script src="private-repos.js?v=1" defer></script>
 </head>
 <body>
   <header><a class="brand" href="/" aria-label="Mohamed Laaribi home"></a><a href="/#work" target="_blank" rel="noopener">View portfolio ↗</a></header>
   <main>
     <h1>Repository visibility</h1>
     <p>Choose what appears in My Work. Projects with notes also appear in Journal. New repositories start hidden.</p>
+    <details id="private-panel" class="private-panel">
+      <summary>Private repositories</summary>
+      <p>Load private repositories you own on GitHub. This list appears only in this tab and can’t be published to My Work or Journal.</p>
+      <form id="private-access" autocomplete="off">
+        <label for="private-token">Read-only GitHub token</label>
+        <div class="private-controls">
+          <input id="private-token" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" required>
+          <button type="submit" id="load-private" disabled>Load private repositories</button>
+          <button type="button" id="clear-private" hidden>Clear private list</button>
+        </div>
+        <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a fine-grained token ↗</a> for MO7KUN and the repositories you want to see. Metadata: Read-only is enough. The token is sent only to GitHub and isn’t saved. Use a separate token for publishing.</p>
+      </form>
+      <p id="private-state" role="status"></p>
+      <ul id="private-list" aria-label="Private GitHub repositories"></ul>
+    </details>
     <div class="toolbar">
       <input type="search" id="search" aria-label="Search repositories" placeholder="Search repositories" autocomplete="off">
       <div class="filters" role="group" aria-label="Filter by visibility">
@@ -38,7 +54,7 @@
   <dialog aria-labelledby="heading">
     <h2 id="heading">Publish changes</h2>
     <ul id="changes"></ul>
-    <p>Publishing updates the portfolio for everyone after GitHub Pages deploys. Your GitHub repositories stay public.</p>
+    <p>Publishing updates the portfolio for everyone after GitHub Pages deploys. This does not change GitHub repository visibility.</p>
     <form id="publish" autocomplete="off">
       <label for="token">Fine-grained GitHub token</label>
       <input id="token" type="password" autocomplete="off" spellcheck="false" required>

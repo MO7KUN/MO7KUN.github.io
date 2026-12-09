@@ -63,3 +63,13 @@ dialog p {font-size:13px}
   footer {gap:7px}
 }
 [hidden] {display:none!important}
+
+.private-panel {background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.private-panel summary {font-weight:600}
+.private-panel label {display:block;margin-bottom:6px}
+.private-panel p {margin:8px 0 12px}
+.private-controls {display:flex;gap:8px;flex-wrap:wrap}
+.private-controls input {flex:1;min-width:min(210px,100%)}
+#private-state:empty {display:none}
+#private-list li {padding:9px 0;justify-content:space-between;overflow-wrap:anywhere}
+#private-list li span {color:var(--muted)}

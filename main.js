@@ -216,113 +216,77 @@ document.addEventListener('DOMContentLoaded', () => {
     if (note) note.textContent = arabic ? 'سيفتح تطبيق البريد الإلكتروني برسالة جاهزة للإرسال. إذا لم يفتح، راسلني مباشرة على mohamedlaaribi45@gmail.com.' : french ? 'Votre application e-mail va s’ouvrir avec le message prêt à envoyer. Si elle ne s’ouvre pas, écrivez directement à mohamedlaaribi45@gmail.com.' : 'Your email app should open with the message ready to send. If it does not, email mohamedlaaribi45@gmail.com directly.';
     window.location.href = `mailto:mohamedlaaribi45@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
-  const githubProjects = document.querySelector('#github-projects');
-  const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
-  if (githubProjects) {
-    const excludedRepositories = new Set(['cold-family-feud', 'minter-dapp']);
-    const descriptions = {
-  "CampusBot": [
-    "Find routes through a fictional campus with 24 locations and 32 passages using semantic web data.",
-    "Calcule des itinéraires sur un campus fictif de 24 lieux et 32 passages grâce aux données du Web sémantique.",
-    "يحسب المسارات في حرم جامعي افتراضي يضم 24 موقعًا و32 ممرًا باستخدام بيانات الويب الدلالي."
-  ],
-  "Football-Player-Market-Value-Prediction": [
-    "Estimates footballers’ market values and compares model predictions with each player’s last valuation.",
-    "Estime la valeur marchande des footballeurs et compare les prédictions à leur dernière valorisation.",
-    "يقدّر القيمة السوقية للاعبين ويقارن التوقعات بآخر تقييم لكل لاعب."
-  ],
-  "Footy": [
-    "A football match centre for live scores, fixtures, standings, and knockout brackets.",
-    "Un centre de matchs de football avec scores en direct, calendrier, classements et tableaux des phases finales.",
-    "مركز لمتابعة نتائج كرة القدم مباشرةً والمواعيد والترتيب وأدوار خروج المغلوب."
-  ],
-  "Games-predictor": [
-    "Forecasts home wins, draws, and away wins across five European football leagues using Python.",
-    "Prédit en Python les victoires à domicile, les nuls et les victoires à l’extérieur dans cinq championnats européens.",
-    "يتوقع باستخدام بايثون الفوز داخل الملعب أو خارجه والتعادل في خمس دوريات أوروبية."
-  ],
-  "Hotel-Price-Prediction-and-Tourism-Analytics": [
-    "Predicts nightly room prices and lets visitors explore hotel segments in an interactive tourism dashboard.",
-    "Prédit le prix des nuitées et permet d’explorer les segments hôteliers dans un tableau de bord interactif.",
-    "يتوقع أسعار الليالي الفندقية ويتيح استكشاف فئات الفنادق في لوحة تفاعلية."
-  ],
-  "MO7KUN": [
-    "My GitHub profile README introduces my AI and NLP work and links to selected projects.",
-    "Le README de mon profil GitHub présente mes travaux en IA et en TAL et donne accès à mes projets.",
-    "ملف تعريفي على غيت هاب يعرض أعمالي في الذكاء الاصطناعي ومعالجة اللغة ويربط بمشاريعي."
-  ],
-  "MO7KUN.github.io": [
-    "The source for this portfolio, including its pixel artwork, three languages, and light and dark themes.",
-    "Le code de ce portfolio, avec ses illustrations en pixel art, ses trois langues et ses thèmes clair et sombre.",
-    "شفرة هذا الموقع، بما فيها رسوم البكسل واللغات الثلاث والوضعان الفاتح والداكن."
-  ],
-  "Smart-Spell-Checker": [
-    "Corrects French spelling with a sequence-to-sequence LSTM trained on the Lexique383 lexicon.",
-    "Corrige l’orthographe française avec un modèle LSTM de séquence à séquence entraîné sur Lexique383.",
-    "يصحح الأخطاء الإملائية بالفرنسية بنموذج LSTM مدرّب على معجم Lexique383."
-  ],
-  "Soubai-Shop": [
-    "An online shop with a product catalogue, shopping cart, checkout, and administration area.",
-    "Boutique en ligne avec catalogue, panier, passage de commande et espace d’administration.",
-    "متجر إلكتروني يضم كتالوج منتجات وسلة مشتريات وإتمام الطلب ولوحة إدارة."
-  ],
-  "UniversiBot": [
-    "A French-language university assistant built with Rasa and served by three Docker services.",
-    "Assistant universitaire francophone construit avec Rasa et déployé avec trois services Docker.",
-    "مساعد جامعي باللغة الفرنسية مبني باستخدام Rasa ويعمل عبر ثلاث خدمات Docker."
-  ]
-};
-    const loadRepositories = async () => {
-      const repositories = [];
-      for (let page = 1; ; page += 1) {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 12000);
-        try {
-          const response = await fetch(`https://api.github.com/users/MO7KUN/repos?sort=created&direction=desc&per_page=100&page=${page}`, {
-            headers: { Accept: 'application/vnd.github+json' },
-            signal: controller.signal,
-            cache: 'no-cache'
-          });
-          if (!response.ok) throw new Error('GitHub repositories could not be loaded.');
-          const batch = await response.json();
-          if (!Array.isArray(batch)) throw new Error('Unexpected GitHub response.');
-          repositories.push(...batch);
-          if (batch.length < 100) return repositories;
-        } finally {
-          clearTimeout(timeout);
-        }
-      }
-    };
+  const work = document.querySelector('#github-projects');
+  const journal = document.querySelector('#journal .even-grid');
+  const previews = document.querySelector('.thumbs');
+  const notes = [...document.querySelectorAll('.note-sheet')];
+  const cards = [...work.children];
+  const entries = notes.map((note, index) => ({
+    note, workCard: cards[index], journalCard: journal.children[index],
+    name: catalog.notes[Number(note.id.slice(5))].toLowerCase()
+  }));
+  const known = new Set(entries.map(entry => entry.name));
+  const status = {en: 'No projects to display.', fr: 'Aucun projet à afficher.', ar: 'لا توجد مشاريع لعرضها.'};
+  const failure = {en: 'Could not load projects. Reload to retry.', fr: 'Chargement impossible. Actualisez la page.', ar: 'تعذّر تحميل المشاريع. أعد تحميل الصفحة.'};
+  let messages = status;
+  const empty = [work, journal].map(grid => {
+    const label = document.createElement('p');
+    grid.after(label);
+    label.hidden = true;
+    grid.replaceChildren();
+    return label;
+  });
+  refreshRepositories = () => {
+    empty.forEach(label => { label.textContent = messages[document.documentElement.lang]; });
+  };
 
-    let repositories = Object.keys(descriptions).map(name => ({ name }));
-    refreshRepositories = () => {
-      const knownNames = Object.keys(descriptions);
-      const titles = ["CampusBot","Player Value Prediction","Footy","Games Predictor","Hotel Price Predictions","GitHub Profile","Portfolio","Smart Spell Checker","Soubai Shop","UniversiBot"];
-      githubProjects.innerHTML = repositories.map(repo => {
-        const id = knownNames.indexOf(repo.name);
-        const href = id < 0 ? 'https://github.com/MO7KUN/'+encodeURIComponent(repo.name) : '#note-'+id+'-work';
-        return '<a class="gallery-card" href="'+href+'"><img alt="" width="310" height="310" src="assets/studio/'+(id < 0 ? 6 : id)+'.webp"><h3>'+escapeHtml(titles[id] || repo.name)+'</h3></a>';
-      }).join('');
-      document.dispatchEvent(new Event('galleryupdate'));
-    };
+  function display(selected, extras = []) {
+    const published = entries.filter(entry => selected.has(entry.name));
+    for (const entry of entries) {
+      entry.note.dataset.published = String(selected.has(entry.name));
+    }
+    work.replaceChildren(...published.map(entry => entry.workCard));
+    journal.replaceChildren(...published.map(entry => entry.journalCard));
+    for (const name of extras) {
+      const card = document.createElement('a');
+      card.className = 'gallery-card';
+      card.href = 'https://github.com/MO7KUN/' + encodeURIComponent(name);
+      const title = document.createElement('h3');
+      title.textContent = name;
+      card.append(entries[6].workCard.querySelector('img').cloneNode(), title);
+      work.append(card);
+    }
+    const preferred = [entries[1], entries[9], entries[4], ...published];
+    const picks = [...new Set(preferred)].filter(entry => selected.has(entry.name)).slice(0, 3);
+    previews.replaceChildren(...picks.map(entry => entry.workCard.querySelector('img').cloneNode()));
+    empty[0].hidden = !!work.childElementCount;
+    empty[1].hidden = !!journal.childElementCount;
     refreshRepositories();
-    const startLoading = async () => {
-      try {
-        const latest = await loadRepositories();
-        repositories = latest.filter(repo => repo.private === false && !excludedRepositories.has(repo.name.toLowerCase()))
-          .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-        refreshRepositories();
-      } catch {
-        // Keep the bundled public catalogue available when GitHub is offline or rate-limited.
-      }
-    };
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); startLoading(); }
-      }, { rootMargin: '500px' });
-      observer.observe(githubProjects);
-    } else startLoading();
+    document.dispatchEvent(new Event('galleryupdate'));
   }
+
+  async function loadSelection() {
+    let selected;
+    try {
+      selected = await catalog.selection();
+    } catch {
+      messages = failure;
+      display(new Set());
+      return;
+    }
+    display(selected);
+    try {
+      const repos = await catalog.publicRepositories();
+      const visible = repos.filter(repo => selected.has(repo.name.toLowerCase()));
+      const extras = visible.filter(repo => !known.has(repo.name.toLowerCase())).map(repo => repo.name);
+      if (extras.length || visible.length !== selected.size) {
+        display(new Set(visible.map(repo => repo.name.toLowerCase())), extras);
+      }
+    } catch {
+      // Keep the selected, bundled cards when GitHub is unavailable.
+    }
+  }
+  loadSelection();
   const year = document.querySelector('#year');
   if (year) year.textContent = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar' : 'en', { useGrouping: false }).format(new Date().getFullYear());
 });
@@ -334,7 +298,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const key = location.hash.slice(1);
     const note = /^note-([0-9]+)-(work|journal)$/.exec(key);
     const target = note ? 'note-'+note[1] : ({experience:'about','github-projects':'work','main':'home'})[key] || key;
-    const current = views.find(view => view.id === target) || views[0];
+    const requested = views.find(view => view.id === target);
+    const restricted = requested?.classList.contains('note-sheet') && requested.dataset.published !== 'true';
+    const current = restricted ? document.getElementById(note?.[2] || 'work') : requested || views[0];
     views.forEach(view => {view.hidden = view !== current;});
     document.body.classList.toggle('landing',current.id === 'home');
     const currentKey = key || 'home';
@@ -348,6 +314,9 @@ document.addEventListener('DOMContentLoaded', () => {
     current.setAttribute('tabindex','-1');
     if(key) current.focus({preventScroll:true});
   }
+  document.addEventListener('galleryupdate', () => {
+    if (location.hash.startsWith('#note-')) route();
+  });
   window.addEventListener('hashchange',route); route();
   const clock = document.querySelector('#clock');
   function tick() {

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Repository visibility — Mohamed Laaribi</title>
+  <link rel="icon" href="/favicon.svg?v=ml">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="/catalog.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/" aria-label="Mohamed Laaribi home"></a><a href="/#work" target="_blank" rel="noopener">View portfolio ↗</a></header>
+  <main>
+    <h1>Repository visibility</h1>
+    <p>Choose what appears in My Work. Projects with notes also appear in Journal. New repositories start hidden.</p>
+    <div class="toolbar">
+      <input type="search" id="search" aria-label="Search repositories" placeholder="Search repositories" autocomplete="off">
+      <div class="filters" role="group" aria-label="Filter by visibility">
+        <button data-filter="all" aria-pressed="true">All <span></span></button>
+        <button data-filter="shown" aria-pressed="false">Shown <span></span></button>
+        <button data-filter="hidden" aria-pressed="false">Hidden <span></span></button>
+      </div>
+    </div>
+    <p id="state" role="status">Loading public repositories…</p>
+    <button id="retry" hidden>Retry</button>
+    <ul id="repos"></ul>
+    <p id="none" hidden>No matching repositories.</p>
+  </main>
+  <footer>
+    <span id="count" role="status"></span>
+    <button id="undo" disabled>Discard</button>
+    <button id="review" class="primary" disabled>Review changes</button>
+  </footer>
+  <dialog aria-labelledby="heading">
+    <h2 id="heading">Publish changes</h2>
+    <ul id="changes"></ul>
+    <p>Publishing updates the portfolio for everyone after GitHub Pages deploys. Your GitHub repositories stay public.</p>
+    <form id="publish" autocomplete="off">
+      <label for="token">Fine-grained GitHub token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token ↗</a> for MO7KUN.github.io with Contents read and write access. It goes directly to GitHub and is cleared after use.</p>
+      <details>
+        <summary>Publish through GitHub without a token</summary>
+        <p>Copy this list, replace the contents of <a href="https://github.com/MO7KUN/MO7KUN.github.io/edit/main/repositories.json" target="_blank" rel="noopener">repositories.json ↗</a> and commit to main. Reload this dashboard after the commit.</p>
+        <textarea readonly rows="6" aria-label="Selected repository names"></textarea>
+        <button type="button" id="copy">Copy list</button>
+      </details>
+      <p id="result" role="alert"></p>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Publish</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
